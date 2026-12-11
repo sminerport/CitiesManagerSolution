@@ -22,6 +22,33 @@ namespace CitiesManager.WebAPI.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("CitiesManager.Core.Entities.City", b =>
+                {
+                    b.Property<Guid>("CityID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("CityName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("CityID");
+
+                    b.ToTable("Cities");
+
+                    b.HasData(
+                        new
+                        {
+                            CityID = new Guid("50aa4381-c47e-4d09-b751-e9bc9d8efea3"),
+                            CityName = "New York"
+                        },
+                        new
+                        {
+                            CityID = new Guid("ebc9b5e2-c305-4437-9805-df12274f2140"),
+                            CityName = "Paris"
+                        });
+                });
+
             modelBuilder.Entity("CitiesManager.Core.Identity.ApplicationRole", b =>
                 {
                     b.Property<Guid>("Id")
@@ -96,6 +123,12 @@ namespace CitiesManager.WebAPI.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("RefreshToken")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("RefreshTokenExpirationDateTime")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -117,33 +150,6 @@ namespace CitiesManager.WebAPI.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
-                });
-
-            modelBuilder.Entity("CitiesManager.Core.Models.City", b =>
-                {
-                    b.Property<Guid>("CityID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<string>("CityName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("CityID");
-
-                    b.ToTable("Cities");
-
-                    b.HasData(
-                        new
-                        {
-                            CityID = new Guid("50aa4381-c47e-4d09-b751-e9bc9d8efea3"),
-                            CityName = "New York"
-                        },
-                        new
-                        {
-                            CityID = new Guid("ebc9b5e2-c305-4437-9805-df12274f2140"),
-                            CityName = "Paris"
-                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
